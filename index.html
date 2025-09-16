@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Classroom for Rural Colleges</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <h1>Remote Classroom</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link" id="homeLink">Home</a>
+                    <a href="#" class="nav-link" id="recordedLecturesLink">Recorded Lectures</a>
+                    <a href="#" class="nav-link" id="libraryLink">Library</a>
+                    <div class="profile-dropdown">
+                        <button class="profile-btn" id="profileBtn">
+                            <span>Guest</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="dropdown-content" id="profileDropdown">
+                            <a href="#" id="loginNavBtn">Login</a>
+                            <a href="#" id="registerNavBtn">Register</a>
+                            <a href="#" id="myProfileBtn" class="hidden">My Profile</a>
+                            <a href="#" id="logoutNavBtn" class="hidden">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Home Page (Default View) -->
+        <div id="homePage">
+            <div class="home-hero">
+                <h1>Remote Classroom for Rural Colleges</h1>
+                <p>Access quality education from anywhere, even with low bandwidth. Join live audio classes, download lectures, and take exams online.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" id="loginHeroBtn">Login</button>
+                    <button class="btn btn-secondary" id="registerHeroBtn">Register</button>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎧</div>
+                    <h3>Audio-First Classes</h3>
+                    <p>Optimized for low bandwidth areas. Video automatically switches to audio when internet is slow.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h3>Download Lectures</h3>
+                    <p>Save lectures for offline access. Perfect for areas with unstable internet connection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Digital Library</h3>
+                    <p>Access study materials, notes, and resources shared by your teachers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📹</div>
+                    <h3>Recorded Lectures</h3>
+                    <p>Watch previously recorded lectures at your convenience.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="hidden">
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Login to Your Account</h2>
+                        <button class="btn btn-secondary" id="backToHomeLogin">Back</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" value="student@ruralcollege.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" value="password123">
+                    </div>
+                    <div class="form-actions">
+                        <button id="loginSubmitBtn" class="btn btn-primary">Login</button>
+                        <button id="forgotPasswordBtn" class="btn btn-secondary">Forgot Password?</button>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p>Don't have an account? <a href="#" id="goToRegister">Register Now</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="hidden">
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Create Your Account</h2>
+                        <button class="btn btn-secondary" id="backToHomeRegister">Back</button>
+                    </div>
+                    
+                    <div class="role-selector">
+                        <div class="role-option" id="studentRole">
+                            <div class="role-icon">🎓</div>
+                            <h3>Student</h3>
+                            <p>Join classes and access learning materials</p>
+                        </div>
+                        <div class="role-option" id="teacherRole">
+                            <div class="role-icon">👨‍🏫</div>
+                            <h3>Teacher</h3>
+                            <p>Teach classes and share resources</p>
+                        </div>
+                    </div>
+                    
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <input type="text" id="registerName" class="form-control" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" class="form-control" placeholder="Create a password">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerCollege">College Name</label>
+                            <input type="text" id="registerCollege" class="form-control" placeholder="Enter your college name">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerStream">Stream</label>
+                            <select id="registerStream" class="form-control">
+                                <option value="">Select Stream</option>
+                                <option value="Science">Science</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Medical">Medical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerBranch">Branch/Specialization</label>
+                            <input type="text" id="registerBranch" class="form-control" placeholder="Enter your branch">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerYear">Year</label>
+                            <select id="registerYear" class="form-control">
+                                <option value="">Select Year</option>
+                                <option value="1">First Year</option>
+                                <option value="2">Second Year</option>
+                                <option value="3">Third Year</option>
+                                <option value="4">Fourth Year</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                            <button type="button" class="btn btn-secondary" id="cancelRegister">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Dashboard Page -->
+        <div id="studentDashboardPage" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Student Dashboard</h2>
+                    <div class="toggle-container">
+                        <span>Offline Mode</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="offlineToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div id="welcomeMessage">
+                    <h3>Welcome, <span id="studentDashboardUserName">Student Name</span>!</h3>
+                    <p>Here are your upcoming lectures and available resources.</p>
+                </div>
+            </div>
+
+            <!-- Upcoming Lectures -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Upcoming Lectures</h2>
+                    <button id="refreshLectures" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div id="studentLecturesContainer">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading lectures...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Class Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Live Class</h2>
+                    <button id="joinLiveBtn" class="btn btn-success">Join Live Class</button>
+                </div>
+                <div id="liveClassContainer" class="hidden">
+                    <div class="video-conference">
+                        <div class="mode-indicator" id="modeIndicator">Video Mode</div>
+                        <div class="connection-status">
+                            <div class="quality-indicator quality-high" id="qualityIndicator"></div>
+                            <span id="connectionStatus">Excellent</span>
+                        </div>
+                        
+                        <div class="video-container">
+                            <div class="video-wrapper">
+                                <div class="video-placeholder" id="mainVideo">
+                                    Your Video Feed
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-controls">
+                            <button class="control-btn mic-btn" id="micBtn">🎤 Mic ON</button>
+                            <button class="control-btn camera-btn" id="cameraBtn">📹 Camera ON</button>
+                            <button class="control-btn screen-btn" id="screenBtn">🖥️ Share Screen</button>
+                            <button class="control-btn leave-btn" id="leaveBtn">🚪 Leave Class</button>
+                        </div>
+                        
+                        <div class="peer-grid" id="peerGrid">
+                            <!-- Peer videos will be added here -->
+                        </div>
+                        
+                        <!-- Audio player for audio-only mode -->
+                        <audio id="audioPlayer" class="audio-player" controls style="display: none;">
+                            <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_5b15d8179b.mp3?filename=soft-background-music-124751.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exams Section (Student Only) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Upcoming Exams</h2>
+                    <button class="btn btn-secondary" id="refreshExams">Refresh</button>
+                </div>
+                <div id="studentExamsContainer" class="exam-list">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading exams...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Student Only) -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Exam Results</h2>
+                    <button class="btn btn-secondary" id="refreshResults">Refresh</button>
+                </div>
+                <div id="studentResultsContainer">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading results...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Downloadable Lectures -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Downloadable Lectures</h2>
+                    <span>Audio Only - Optimized for Low Bandwidth</span>
+                </div>
+                <div id="studentDownloadsContainer">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading downloadable content...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Dashboard Page -->
+        <div id="teacherDashboardPage" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Teacher Dashboard</h2>
+                    <div class="toggle-container">
+                        <span>Offline Mode</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="teacherOfflineToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div id="teacherWelcomeMessage">
+                    <h3>Welcome, <span id="teacherDashboardUserName">Teacher Name</span>!</h3>
+                    <p>Manage your classes, upload resources, and start live sessions.</p>
+                </div>
+            </div>
+
+            <!-- Host Meeting Section -->
+            <div class="host-meeting-section">
+                <h2>🚀 Ready to Start a Class?</h2>
+                <p>Click the button below to host a live class session for your students</p>
+                <button class="host-meeting-btn" id="hostMeetingBtn">HOST LIVE CLASS</button>
+            </div>
+
+            <!-- Teacher Controls -->
+            <div class="teacher-controls">
+                <div class="teacher-control-card">
+                    <div class="teacher-control-icon">📚</div>
+                    <h3>Upload Notes</h3>
+                    <p>Share study materials and resources with your students</p>
+                    <button class="btn btn-primary" id="uploadNotesBtn">Upload Now</button>
+                </div>
+                <div class="teacher-control-card">
+                    <div class="teacher-control-icon">📝</div>
+                    <h3>Create Exam</h3>
+                    <p>Design and schedule exams for your students</p>
+                    <button class="btn btn-secondary" id="createExamBtn">Create Exam</button>
+                </div>
+                <div class="teacher-control-card">
+                    <div class="teacher-control-icon">📊</div>
+                    <h3>View Results</h3>
+                    <p>Check student performance and analytics</p>
+                    <button class="btn btn-success" id="viewResultsBtn">View Results</button>
+                </div>
+                <div class="teacher-control-card">
+                    <div class="teacher-control-icon">📅</div>
+                    <h3>Schedule Class</h3>
+                    <p>Plan and schedule upcoming lectures</p>
+                    <button class="btn btn-warning" id="scheduleClassBtn">Schedule Class</button>
+                </div>
+            </div>
+
+            <!-- Hosted Live Class Section (Teacher View) -->
+            <div class="card" id="teacherLiveClassContainer" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">Live Class - Host View</h2>
+                    <button class="btn btn-danger" id="endClassBtn">End Class</button>
+                </div>
+                <div class="video-conference">
+                    <div class="mode-indicator" id="teacherModeIndicator">Video Mode</div>
+                    <div class="connection-status">
+                        <div class="quality-indicator quality-high" id="teacherQualityIndicator"></div>
+                        <span id="teacherConnectionStatus">Excellent</span>
+                    </div>
+                    
+                    <div class="video-container">
+                        <div class="video-wrapper">
+                            <div class="video-placeholder" id="teacherMainVideo">
+                                Your Video Feed (Host)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-controls">
+                        <button class="control-btn mic-btn" id="teacherMicBtn">🎤 Mic ON</button>
+                        <button class="control-btn camera-btn" id="teacherCameraBtn">📹 Camera ON</button>
+                        <button class="control-btn screen-btn" id="teacherScreenBtn">🖥️ Share Screen</button>
+                        <button class="control-btn btn-danger" id="teacherLeaveBtn">⏹️ End Class</button>
+                    </div>
+                    
+                    <div class="peer-grid" id="teacherPeerGrid">
+                        <!-- Peer videos will be added here -->
+                    </div>
+                    
+                    <!-- Class controls for teacher -->
+                    <div style="margin-top: 20px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 8px;">
+                        <h4 style="color: white; margin-bottom: 15px;">Class Controls</h4>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button class="btn btn-warning" id="muteAllBtn">Mute All Students</button>
+                            <button class="btn btn-primary" id="recordClassBtn">🔴 Record Class</button>
+                            <button class="btn btn-success" id="shareMaterialsBtn">Share Materials</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Audio player for audio-only mode -->
+                    <audio id="teacherAudioPlayer" class="audio-player" controls style="display: none;">
+                        <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_5b15d8179b.mp3?filename=soft-background-music-124751.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="hidden">
+            <div class="profile-section">
+                <div class="profile-sidebar">
+                    <div class="profile-picture" id="profilePic">
+                        S
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName">Student Name</h3>
+                        <p><strong>Role:</strong> <span id="profileRole">Student</span></p>
+                        <p><strong>College:</strong> <span id="profileCollege">Rural College</span></p>
+                        <p><strong>Stream:</strong> <span id="profileStream">Science</span></p>
+                        <p><strong>Branch:</strong> <span id="profileBranch">Computer Science</span></p>
+                        <p><strong>Year:</strong> <span id="profileYear">Second Year</span></p>
+                        <p><strong>Email:</strong> <span id="profileEmail">student@ruralcollege.edu</span></p>
+                    </div>
+                    <div class="sidebar-nav">
+                        <a href="#" id="editProfileBtn">Edit Profile</a>
+                        <a href="#" id="changePasswordBtn">Change Password</a>
+                        <a href="#" id="notificationSettingsBtn">Notification Settings</a>
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <h3>Personal Information</h3>
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName" class="form-control" value="Student Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" class="form-control" value="student@ruralcollege.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCollege">College Name</label>
+                        <input type="text" id="editCollege" class="form-control" value="Rural College">
+                    </div>
+                    <div class="form-group">
+                        <label for="editStream">Stream</label>
+                        <select id="editStream" class="form-control">
+                            <option value="Science" selected>Science</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Arts">Arts</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Medical">Medical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBranch">Branch/Specialization</label>
+                        <input type="text" id="editBranch" class="form-control" value="Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label for="editYear">Year</label>
+                        <select id="editYear" class="form-control">
+                            <option value="1">First Year</option>
+                            <option value="2" selected>Second Year</option>
+                            <option value="3">Third Year</option>
+                            <option value="4">Fourth Year</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                        <button class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Library Page -->
+        <div id="libraryPage" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Digital Library</h2>
+                    <button class="btn btn-primary" id="libraryUploadBtn" style="display: none;">Upload Notes</button>
+                </div>
+                <p>Access study materials, notes, and resources shared by your teachers.</p>
+                
+                <div class="library-grid" id="libraryContainer">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading library resources...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recorded Lectures Page -->
+        <div id="recordedLecturesPage" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recorded Lectures</h2>
+                    <button class="btn btn-secondary" id="refreshRecordedLectures">Refresh</button>
+                </div>
+                <p>Watch previously recorded lectures at your convenience.</p>
+                
+                <div class="recorded-lectures" id="recordedLecturesContainer">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading recorded lectures...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Remote Classroom for Rural Colleges • Designed for Low Bandwidth Environments</p>
+            <p>© 2024 All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
